@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-head">
+    <h1>Artists</h1>
+    <a class="btn" href="{% url 'add_artist' %}">+ Add Artist</a>
+</div>
+<table>
+    <thead>
+        <tr>
+            <th>Artist Name</th>
+            <th>Genre</th>
+            <th>Performance Time</th>
+            <th>Price</th>
+            <th>Event</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for artist in artists %}
+        <tr>
+            <td>{{ artist.artist_name }}</td>
+            <td>{{ artist.genre }}</td>
+            <td>{{ artist.performance_time }}</td>
+            <td>₹{{ artist.price }}</td>
+            <td>{{ artist.event.event_name }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">No artists found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

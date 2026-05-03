@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header">
+    <h1>Dashboard</h1>
+</div>
+
+<div class="dashboard-cards">
+    <div class="card"><h3>Total Events</h3><p>{{ total_events }}</p></div>
+    <div class="card"><h3>Total Artists</h3><p>{{ total_artists }}</p></div>
+    <div class="card"><h3>Total Attendees</h3><p>{{ total_attendees }}</p></div>
+    <div class="card"><h3>Total Tickets</h3><p>{{ total_tickets }}</p></div>
+    <div class="card"><h3>Ticket Revenue</h3><p>₹{{ ticket_revenue }}</p></div>
+    <div class="card"><h3>Merch Revenue</h3><p>₹{{ merch_revenue }}</p></div>
+</div>
+
+<h2 class="section-title">Upcoming Events</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Event Name</th>
+            <th>Venue</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for event in recent_events %}
+        <tr>
+            <td>{{ event.event_name }}</td>
+            <td>{{ event.venue }}</td>
+            <td>{{ event.date }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="3">No events found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

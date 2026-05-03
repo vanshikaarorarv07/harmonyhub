@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Reports & Analytics</h1>
+
+<div class="section">
+    <h2>Event Summary</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>Event</th>
+            <th>Date</th>
+            <th>Tickets Sold</th>
+            <th>Revenue</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for event in event_summary %}
+        <tr>
+            <td>{{ event.event_name }}</td>
+            <td>{{ event.date }}</td>
+            <td>{{ event.attendees_count|default:0 }}</td>
+            <td>₹{{ event.revenue|default:0 }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4">No report data available.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="section">
+    <h2>Attendee Demographics by Gender</h2>
+    <table>
+        <thead><tr><th>Gender</th><th>Total</th></tr></thead>
+        <tbody>
+        {% for row in gender_report %}
+        <tr><td>{{ row.gender }}</td><td>{{ row.total }}</td></tr>
+        {% empty %}
+        <tr><td colspan="2">No data available.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="section">
+    <h2>Attendee Demographics by City</h2>
+    <table>
+        <thead><tr><th>City</th><th>Total</th></tr></thead>
+        <tbody>
+        {% for row in city_report %}
+        <tr><td>{{ row.city }}</td><td>{{ row.total }}</td></tr>
+        {% empty %}
+        <tr><td colspan="2">No data available.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="section">
+    <h2>Merchandise Sales</h2>
+    <table>
+        <thead><tr><th>Item</th><th>Event</th><th>Quantity Sold</th><th>Total Sales</th></tr></thead>
+        <tbody>
+        {% for item in merch_sales %}
+        <tr>
+            <td>{{ item.item_name }}</td>
+            <td>{{ item.event.event_name }}</td>
+            <td>{{ item.quantity_sold }}</td>
+            <td>₹{{ item.total_sales }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4">No merchandise data available.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HarmonyHub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="cover-body">
+    <div class="cover-overlay">
+        <div class="cover-content">
+            <div class="welcome-chip">HarmonyHub Presents</div>
+            <h1 class="cover-title">Welcome!</h1>
+            <p class="cover-subtitle">Music Fest &amp; Event Management System</p>
+            <div class="cover-buttons">
+                <a href="{% url 'login' %}" class="cover-btn login-btn">Login</a>
+                <a href="{% url 'login' %}" class="cover-btn signup-btn">Organizer Access</a>
+                <a href="{% url 'admin:index' %}" class="cover-btn guest-btn">Admin Panel</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
